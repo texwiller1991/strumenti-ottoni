@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mappa Concettuale: Gli Strumenti Ottoni</title>
+  <style>
+    :root {
+      --bg-color: #f6f7f9;
+      --card-bg: #ffffff;
+      --primary: #78350f;
+      --primary-light: #fef3c7;
+      --accent: #b45309;
+      --accent-light: #fffbeb;
+      --brass-dark: #451a03;
+      --brass-soft: #fde68a;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --line-color: #94a3b8;
+      --yt-red: #dc2626;
+      --yt-red-hover: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: 40px 20px;
+      line-height: 1.5;
+    }
+
+    .map-wrapper {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Stile generale delle celle */
+    .node-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      border-top: 5px solid var(--primary);
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .node-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+    }
+
+    .node-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .node-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--brass-dark);
+    }
+
+    .node-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .node-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .node-card p + p {
+      margin-top: 10px;
+    }
+
+    /* Pulsante YouTube rosso */
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--yt-red);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 20px;
+      margin-top: auto;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .mouthpiece-node .yt-btn {
+      margin-top: 16px;
+    }
+
+    .yt-btn:hover {
+      background-color: var(--yt-red-hover);
+      transform: scale(1.03);
+    }
+
+    .yt-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Nodo Centrale */
+    .root-node {
+      max-width: 720px;
+      width: 100%;
+      background: linear-gradient(to bottom, #ffffff, var(--primary-light));
+    }
+
+    /* Nodo Imboccatura a Bocchino */
+    .mouthpiece-node {
+      max-width: 780px;
+      width: 100%;
+      border-top-color: var(--accent);
+      background: linear-gradient(to bottom, #ffffff, var(--accent-light));
+    }
+
+    .mouthpiece-node h2 {
+      color: var(--accent);
+    }
+
+    .mouthpiece-steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+      text-align: left;
+    }
+
+    .step-box {
+      background: #ffffff;
+      border: 1px solid var(--brass-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .step-box strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .step-box span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Connettori verticali ed etichette */
+    .connector-v {
+      width: 3px;
+      height: 28px;
+      background-color: var(--line-color);
+    }
+
+    .connector-label {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 14px;
+      border-radius: 12px;
+    }
+
+    /* Griglia dei 4 Strumenti */
+    .instruments-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      width: 100%;
+      position: relative;
+      padding-top: 25px;
+    }
+
+    .instruments-container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12.5%;
+      right: 12.5%;
+      height: 3px;
+      background-color: var(--line-color);
+    }
+
+    .instrument-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .instrument-wrapper::before {
+      content: "";
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      width: 3px;
+      height: 25px;
+      background-color: var(--line-color);
+      transform: translateX(-50%);
+    }
+
+    .instrument-node {
+      width: 100%;
+      height: 100%;
+      border-top-color: var(--primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .instrument-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .badge {
+      display: inline-block;
+      margin: 0 auto 10px auto;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* Adattamento per tablet e smartphone */
+    @media (max-width: 960px) {
+      .instruments-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .instruments-container::before {
+        left: 25%;
+        right: 25%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .mouthpiece-steps {
+        grid-template-columns: 1fr;
+      }
+      .instruments-container {
+        grid-template-columns: 1fr;
+        padding-top: 10px;
+      }
+      .instruments-container::before,
+      .instrument-wrapper::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="map-wrapper">
+    <header>
+      <h1>Gli Strumenti Ottoni</h1>
+      <p>Mappa concettuale: caratteristiche, bocchino e strumenti principali</p>
+    </header>
+
+    <!-- NODO 1: COSA SONO GLI OTTONI -->
+    <div class="node-card root-node">
+      <h2>Cosa sono gli ottoni?</h2>
+      <p>
+        Gli <strong>ottoni</strong> sono strumenti a fiato costruiti prevalentemente in lega di ottone (con campana svasata), dove il suono non nasce da un'ancia, ma direttamente dalle <strong>labbra del musicista</strong> che vibrano e inviano onde sonore lungo un tubo avvolto.
+      </p>
+    </div>
+
+    <div class="connector-v"></div>
+    <div class="connector-label">Meccanismo di emissione del suono</div>
+    <div class="connector-v"></div>
+
+    <!-- NODO 2: IMBOCCATURA A BOCCHINO -->
+    <div class="node-card mouthpiece-node">
+      <h2>Cos'è e come funziona l'imboccatura a bocchino?</h2>
+      <p>
+        Il <strong>bocchino</strong> è un piccolo pezzo a forma di coppa o imbuto (spesso argentato o dorato, con un bordo arrotondato e una stretta apertura sul fondo) che collega le labbra al canneggio dello strumento.
+      </p>
+      <div class="mouthpiece-steps">
+        <div class="step-box">
+          <strong>1. Vibrazione delle labbra ("buzzing")</strong>
+          <span>Le labbra tese appoggiate sul bordo vibrano al passaggio dell'aria come un'ancia naturale, trasformando il fiato in impulso sonoro.</span>
+        </div>
+        <div class="step-box">
+          <strong>2. Amplificazione e controllo del suono</strong>
+          <span>La coppa raccoglie e concentra la vibrazione verso il tubo, aiutando a modulare timbro, volume e intonazione insieme a pistoni, cilindri o pompa.</span>
+        </div>
+      </div>
+      <a class="yt-btn" href="https://www.youtube.com/watch?v=yTnhDFxEfwQ" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        Guarda su YouTube: Imboccatura a bocchino
+      </a>
+    </div>
+
+    <div class="connector-v"></div>
+    <div class="connector-label">I 4 strumenti principali</div>
+    <div class="connector-v"></div>
+
+    <!-- NODO 3: I 4 STRUMENTI -->
+    <div class="instruments-container">
+      <!-- TROMBA -->
+      <div class="instrument-wrapper">
+        <div class="node-card instrument-node">
+          <div class="instrument-content">
+            <span class="badge">Registro acuto</span>
+            <h3>Tromba</h3>
+            <p>
+              Ha un canneggio per lo più cilindrico e squillante, con tre pistoni o cilindri. Produce un suono brillante, chiaro e potente, molto usato in orchestra, banda, jazz e musica pop.
+            </p>
+          </div>
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=dzE5I9iRf2w&list=RDdzE5I9iRf2w&start_radio=1" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            Ascolta Tromba
+          </a>
+        </div>
+      </div>
+
+      <!-- TROMBONE -->
+      <div class="instrument-wrapper">
+        <div class="node-card instrument-node">
+          <div class="instrument-content">
+            <span class="badge">Registro medio-grave</span>
+            <h3>Trombone</h3>
+            <p>
+              Si distingue per la <strong>pompa scorrevole</strong> a forma di "U" (anziché i pistoni), con cui si allunga o accorcia il tubo per variare le note e ottenere glissati fluidi. Ha un timbro deciso e solenne.
+            </p>
+          </div>
+          <a class="yt-btn" href="https://youtu.be/3ahWiS--CUU?si=mWMh3osNlKq3UEJj" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            Ascolta Trombone
+          </a>
+        </div>
+      </div>
+
+      <!-- CORNO -->
+      <div class="instrument-wrapper">
+        <div class="node-card instrument-node">
+          <div class="instrument-content">
+            <span class="badge">Registro medio-ampio</span>
+            <h3>Corno</h3>
+            <p>
+              Ha un tubo lungo e avvolto a spirale con ampia campana; usa un bocchino più profondo a imbuto. Offre un suono caldo, morbido e avvolgente, molto espressivo in orchestra.
+            </p>
+          </div>
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=VcmS9_aEf_Y" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            Ascolta Corno
+          </a>
+        </div>
+      </div>
+
+      <!-- TUBA -->
+      <div class="instrument-wrapper">
+        <div class="node-card instrument-node">
+          <div class="instrument-content">
+            <span class="badge">Registro grave</span>
+            <h3>Tuba</h3>
+            <p>
+              È il più grande e grave degli ottoni, con tubo molto lungo e ampia campana rivolta verso l'alto. Fornisce la base armonica profonda e piena in orchestre, bande e gruppi di ottoni.
+            </p>
+          </div>
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=JHpVO6dWv00" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            Ascolta Tuba
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
